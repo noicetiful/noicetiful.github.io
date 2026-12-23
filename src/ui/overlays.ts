@@ -142,7 +142,7 @@ export function buildDeck() {
             ${linkButton(p)}
           </div>
         </div>
-        <div class="story deck__story">${storyHtml(p)}</div>
+        <div class="story deck__story">${storyHtml(p)}${p.credit ? `<p class="deck__credit">${esc(p.credit)}</p>` : ""}</div>
       </div>`,
     )
     .join("");

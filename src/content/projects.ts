@@ -19,6 +19,8 @@ export interface Project {
   cta?: string;
   /** Preview in public/work. */
   img: string;
+  /** Phone only: credit the preview's licence asks for, shown under the story. */
+  credit?: string;
 }
 
 export const webProjects: Project[] = [
@@ -90,6 +92,7 @@ export const mobileProjects: Project[] = [
   {
     id: "pasabay",
     img: "work/pasabay.webp",
+    credit: "Map data © OpenStreetMap contributors",
     name: "Pasabay",
     line: "Shared rides, shared costs, better commutes. 2nd place at HackUSC.",
     story: [

@@ -246,6 +246,7 @@ body[data-state="contact"] .prompt-in { display: inline-flex; }
 .deck__story { padding: 0 18px 60px; display: grid; gap: 16px; }
 .deck__story h4 { font-size: 15px; }
 .deck__story p { margin-top: 3px; font-size: 15px; color: #d6d9db; }
+.deck__story .deck__credit { font-size: 13px; color: var(--on-char-2); }
 .deck__name { margin: 0; font-size: clamp(20px, calc(var(--ph, 80vh) * 0.04), 28px); line-height: 1.15; font-weight: 750; letter-spacing: -0.02em; }
 .deck__line { margin: 6px 0 0; font-size: 15px; line-height: 1.4; }
 .deck__stack { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--on-char-2); }
