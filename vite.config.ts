@@ -9,7 +9,7 @@ const plainVersion = (): Plugin => ({
     const work = [...webProjects, ...mobileProjects.filter((m) => !webProjects.some((w) => w.name === m.name))];
     const list = work.map((p) => `<li><h2>${link(p.url, p.name)}</h2><p>${p.story.join(" ")}</p></li>`).join("");
     const links = [link(`mailto:${contact.email}`, contact.email), ...contact.links.map((l) => link(l.href, l.label))].join(" ");
-    return html.replace("<!-- plain version -->", `<noscript><div class="plain"><h1>${me.name}</h1><p>${me.role}. ${me.bio}</p><p>${links}</p><ul>${list}</ul></div></noscript>`);
+    return html.replace("<!-- plain version -->", `<noscript><div class="plain"><h1>${me.name}</h1><p>${me.role}. ${me.bio}</p><p>${me.seeking}</p><p>${links}</p><ul>${list}</ul></div></noscript>`);
   },
 });
 

@@ -15,8 +15,16 @@ import { specRows, STORY } from "../ui/overlays";
 const MAT_TOP = 0.763;
 /** Screens are a little dimmer than the page until you point at them, so they sit in the evening light. */
 const SCREEN_REST = 0.7;
-/** Phones get half-size pictures: a quarter of the graphics memory. */
-const HALF = Math.min(screen.width, screen.height) < 720 ? "-half" : "";
+/**
+ * Phones, tablets and low-memory devices get half-size pictures: a quarter of the graphics memory.
+ * The two full-size lit pictures alone take about 100 MB with mipmaps, which can make an iPad reload the tab.
+ */
+const HALF =
+  Math.min(screen.width, screen.height) < 720 ||
+  matchMedia("(pointer: coarse)").matches ||
+  ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4
+    ? "-half"
+    : "";
 
 /** A canvas drawn in the design system's survey style, used as a screen texture. */
 class ScreenCanvas {

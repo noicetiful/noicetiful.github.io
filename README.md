@@ -13,7 +13,7 @@ npm run build      # type-check + production build into dist/
 npm run tokens     # regenerate src/styles/tokens.css from design/tokens.json
 ```
 
-`npm run deploy` builds the site and puts it live from the `gh-pages` branch. Pushing to `main` alone does not change the live site. The address used by link previews is set in `scripts/deploy.sh`.
+Every pull request is built and checked by `.github/workflows/site.yml` (type-check, build, then `scripts/smoke.mjs`). **Merging into `main` puts the site live**: the same workflow then runs `npm run deploy`, which publishes `dist/` to the `gh-pages` branch that GitHub Pages serves. You can still run `npm run deploy` by hand. The address used by link previews is set in `scripts/deploy.sh`.
 
 ## What phase 1 covers
 
@@ -58,10 +58,14 @@ Edit the Blender scripts, then run `blender/web.sh /some/work/folder` (about 8 m
 
 ## Notes on the design system
 
-- Fonts are self-hosted with `@fontsource-variable` (Bodoni Moda, DM Sans, JetBrains Mono) instead of the Google Fonts `@import` in the design system's `bundle.css`.
+- DM Sans is self-hosted with `@fontsource-variable/dm-sans` instead of the Google Fonts `@import` in the design system's `bundle.css`. The site uses no Bodoni Moda or JetBrains Mono text, so those two are not installed; the tokens fall back to Georgia and Menlo if a class that names them is ever used.
 - The two display fonts are in `public/fonts/`: Patriot Black by Hoang Le (WELCOME) and Danh Da Bold by Giang Nguyen (the sideways word), both from [Republish](https://republi.sh) by Behalf Studio, under the SIL Open Font License (`public/fonts/OFL.txt`).
 - `ds.css` is the design system's `bundle.css` unchanged except for that import. Its reset `.dp-root button { font: inherit; padding: 0; background: none; color: inherit }` outranks the single-class `.dp-btn` rules, so `<button class="dp-btn">` loses its label font, padding and fill. `app.css` restores them at the end. Worth fixing in the design system itself.
 - The clock shows UTC+8, as in the HUD spec.
+
+## What you are looking for
+
+`me.seeking` in `src/content/projects.ts` is shown under your name on the welcome card, the tablet, the contact note, the list view and the no-script page. Keep it current: when you can start, how many hours, what kind of work.
 
 ## The résumé
 

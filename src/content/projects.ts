@@ -28,7 +28,7 @@ export const webProjects: Project[] = [
     id: "usp-reservations-web",
     img: "work/usp-web.webp",
     name: "USP Reservations",
-    kind: "Demo site \u00b7 UI/UX",
+    kind: "UI/UX showcase",
     story: [
       "Students and staff share the same courts. Two people can't end up with the same slot, and someone still has to approve requests and check payments.",
       "I redesigned the interface, then built live booking updates, payment controls for the admins, and the database rule that blocks double bookings.",
@@ -108,7 +108,7 @@ export const mobileProjects: Project[] = [
     id: "usp-reservations",
     img: "work/usp-phone.webp",
     name: "USP Reservations",
-    line: "Book a school court from your phone and get a QR pass. UI/UX design.",
+    line: "The phone design of the USP Reservations demo: book a court and get a QR pass.",
     story: [
       "Booking a court means choosing a place, a date and a time, which is a lot to fit on a small screen.",
       "I redesigned it as a single column with a photo of each court, a menu that slides up, and no text smaller than 14px.",
@@ -140,6 +140,12 @@ export const me = {
   name: "Ethan Job T. Leones",
   role: "Frontend developer",
   photo: "about/ethan.webp",
+  /**
+   * What you are looking for, shown under your name on the welcome card, the tablet, the contact note and the list view.
+   * Add when you can start, how many hours your OJT needs and the kind of work, e.g.
+   * "Looking for an OJT in Cebu from [month year], [hours] hours, frontend or full-stack."
+   */
+  seeking: "Looking for an OJT placement in Cebu.",
   bio: "I'm a third-year computer science student in Cebu, Philippines. I start from a real problem and build something people can use: a camera that follows the speaker, a court you book from your phone, a ride home you share.",
   facts: [
     ["Studying", "University of San Carlos, class of 2027"],
@@ -155,6 +161,7 @@ export const contact = {
   email: "ethanleones36@gmail.com",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/ethan-leones-3a98a538b" },
+    { label: "GitHub", href: "https://github.com/noicetiful" },
     { label: "Résumé (PDF)", href: me.resume },
   ],
 };
