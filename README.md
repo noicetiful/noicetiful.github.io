@@ -13,7 +13,9 @@ npm run build      # type-check + production build into dist/
 npm run tokens     # regenerate src/styles/tokens.css from design/tokens.json
 ```
 
-Every pull request is built and checked by `.github/workflows/site.yml` (type-check, build, then `scripts/smoke.mjs`). **Merging into `main` puts the site live**: the same workflow then runs `npm run deploy`, which publishes `dist/` to the `gh-pages` branch that GitHub Pages serves. You can still run `npm run deploy` by hand. The address used by link previews is set in `scripts/deploy.sh`.
+`npm run check` type-checks, builds and runs `scripts/smoke.mjs`, which checks the built page without a browser. Run it before you deploy.
+
+`npm run deploy` builds the site and puts it live from the `gh-pages` branch. Pushing to `main` alone does not change the live site. GitHub Pages publishes the `gh-pages` branch with its own GitHub Actions run, so it only goes live while Actions can run on the account. The address used by link previews is set in `scripts/deploy.sh`.
 
 ## What phase 1 covers
 
