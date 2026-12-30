@@ -1,6 +1,6 @@
 # Ethan Leones · Desk 01
 
-Live at **https://noicetiful.github.io**
+Live at **https://noicetiful-github-io.vercel.app** (Vercel). The old GitHub Pages copy at noicetiful.github.io is no longer updated.
 
 A 3D desk portfolio (Vite + TypeScript + Three.js + GSAP). It opens on the desk in the dark, and the light comes on. Then each thing on it is a chapter: the **monitor** for web projects, the **phone** for mobile projects, the **tablet** for about me.
 
