@@ -28,6 +28,7 @@
       <div class="boss__word">Welcome</div>
       <p class="boss__name" id="bossName"></p>
       <p class="boss__role" id="bossRole"></p>
+      <p class="boss__seek" id="bossSeek"></p>
     </div>
 
     <!-- HUD: wordmark, the five stops as tabs, key prompts -->
@@ -66,6 +67,14 @@
       </button>
     </div>
 
+    <!-- List view only: who this is and how to reach them, before the work -->
+    <header class="flat-head" id="flatHead" hidden>
+      <p class="flat-head__name" id="flatName"></p>
+      <p class="flat-head__role" id="flatRole"></p>
+      <p class="flat-head__seek" id="flatSeek"></p>
+      <ul class="flat-head__links" id="flatLinks"></ul>
+    </header>
+
     <!-- Monitor: takes over once the camera fills the screen -->
     <section class="screen-web dp-shot" id="web" aria-label="Web work" hidden>
       <header class="web__top">
@@ -100,6 +109,7 @@
 
     <!-- Phone: the deck of mobile projects once it is picked up -->
     <section class="screen-phone" id="phoneUI" aria-label="Mobile work" hidden>
+      <h2 class="deck__title" id="deckTitle" hidden>Mobile work</h2>
       <div class="dp-phone" id="phoneFrame">
         <div class="dp-phone__screen" id="deck" tabindex="0" aria-roledescription="carousel" aria-label="Mobile apps">
           <div class="deck__status"><span id="phoneClock">21:04</span></div>
@@ -121,6 +131,7 @@
             <p class="web__kind dp-fade" style="--d: 260ms" id="aboutRole"></p>
             <h2 class="about__name dp-mask" style="--d: 300ms"><span id="aboutName"></span></h2>
             <p class="about__bio dp-rise" style="--d: 420ms" id="aboutBio"></p>
+            <p class="about__seek dp-rise" style="--d: 470ms" id="aboutSeek"></p>
             <dl class="web__spec about__facts dp-rise" style="--d: 520ms" id="aboutFacts"></dl>
             <div class="about__actions dp-rise" style="--d: 620ms">
               <a class="dp-btn dp-btn--primary" id="aboutResume" target="_blank" rel="noopener">See my résumé<span class="dp-btn__arrow"></span></a>
@@ -136,6 +147,7 @@
       <div class="contact__sheet">
         <div class="contact__head">Contact</div>
         <h2 class="contact__hi dp-mask"><span>Say hi.</span></h2>
+        <p class="contact__seek dp-rise" style="--d: 200ms" id="contactSeek"></p>
         <p class="contact__line dp-rise" style="--d: 250ms">Email is the fastest way to reach me.</p>
         <div class="dp-rise" style="--d: 350ms"><a class="dp-btn dp-btn--primary" id="contactEmail" href="#">Email me<span class="dp-btn__arrow"></span></a></div>
         <ul class="contact__links dp-rise" style="--d: 450ms" id="contactLinks"></ul>
@@ -143,7 +155,10 @@
     </section>
 
     <button class="dp-btn dp-btn--pill back-chip" id="back" hidden><kbd>Esc</kbd>Back to desk</button>
-    <a class="dp-btn dp-btn--pill all-work" id="allWork" href="?view=list">View all work<span class="dp-btn__arrow"></span></a>
+    <div class="quick" id="quick">
+      <a class="dp-btn dp-btn--pill" id="allWork" href="?view=list">View all work<span class="dp-btn__arrow"></span></a>
+      <a class="dp-btn dp-btn--pill" id="sayHi" href="#contact">Say hi</a>
+    </div>
     <button class="dp-btn dp-btn--pill skip" id="skip">Skip intro<span class="dp-btn__arrow"></span></button>
 
     <!-- Loader: on the pale set, so the hand-off is a cut on the same ground -->

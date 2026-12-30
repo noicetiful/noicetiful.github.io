@@ -133,7 +133,7 @@ function playBoss(): Promise<void> {
     });
     bossTl.set(ui.boss, { opacity: 1, y: 0, filter: "blur(0px)" });
     // hard in, hold, then the original exit: lift, blur and fade (360ms, ease-exit)
-    bossTl.to(ui.boss, { opacity: 0, y: -14, filter: "blur(6px)", duration: DUR.exit, ease: EASE.exit }, 3.6);
+    bossTl.to(ui.boss, { opacity: 0, y: -14, filter: "blur(6px)", duration: DUR.exit, ease: EASE.exit }, 2.2);
   });
 }
 
@@ -173,6 +173,14 @@ function hover(id: Hotspot | null) {
 }
 
 const anchor = new THREE.Vector3();
+/**
+ * Each label's size, measured once per layout (up or down) and kept, so the frame loop only writes.
+ * Reading offsetWidth after writing a transform would make the browser lay out the page again, every frame.
+ */
+const labelSize = new Map<string, { w: number; h: number }>();
+const forgetLabelSizes = () => labelSize.clear();
+window.addEventListener("resize", forgetLabelSizes);
+void document.fonts.ready.then(forgetLabelSizes);
 function placeLabels() {
   if (!desk || !ui.labels.classList.contains("is-on")) return;
   const w = window.innerWidth, h = window.innerHeight;
@@ -180,12 +188,18 @@ function placeLabels() {
     anchor.copy(world).project(rig.camera);
     const x = (anchor.x * 0.5 + 0.5) * w - 11; // 11: half the pin
     const y = (-anchor.y * 0.5 + 0.5) * h;
-    el.classList.toggle("scene-label--up", up);
+    if (el.classList.contains("scene-label--up") !== up) el.classList.toggle("scene-label--up", up);
+    const key = `${el.id}:${up}`;
+    let size = labelSize.get(key);
+    if (!size) {
+      size = { w: el.offsetWidth, h: el.offsetHeight };
+      labelSize.set(key, size);
+    }
     // Keep the tag inside the frame; the pin stays on its object.
     const edge = 16;
-    const lx = Math.min(Math.max(x, edge), w - el.offsetWidth - edge);
+    const lx = Math.min(Math.max(x, edge), w - size.w - edge);
     el.style.setProperty("--pin", `${up ? Math.round(x - lx) : 0}px`);
-    el.style.transform = `translate3d(${Math.round(lx)}px, ${Math.round(up ? y - el.offsetHeight + 11 : y)}px, 0)`;
+    el.style.transform = `translate3d(${Math.round(lx)}px, ${Math.round(up ? y - size.h + 11 : y)}px, 0)`;
   };
   pin(ui.labelMonitor, new THREE.Vector3(-0.27, 1.17, -0.44), true);
   pin(ui.labelAbout, desk.tablet.position.clone().add(new THREE.Vector3(-0.045, 0.009, -0.08)), true);
@@ -194,6 +208,7 @@ function placeLabels() {
 
 function showLabels(on: boolean) {
   ui.labels.classList.toggle("is-on", on);
+  if (on) forgetLabelSizes(); // measure again once they are shown
   for (const el of labels) {
     el.tabIndex = on ? 0 : -1;
     el.setAttribute("aria-hidden", String(!on));
@@ -208,6 +223,7 @@ function scheduleBuzz() {
   clearTimeout(buzzTimer);
   buzzTimer = window.setTimeout(() => {
     if (machine.current === "choose" && !machine.isBusy && !motion.reduced && hot !== "phone") {
+      world.wake(); // full frame rate for the buzz
       const base = desk.phone.position.x;
       desk.wake("phone", true);
       gsap.delayedCall(1.2, () => machine.current === "choose" && hot !== "phone" && desk.wake("phone", false));
@@ -533,6 +549,7 @@ function markTab(to: StateId | null) {
 window.addEventListener("resize", () => markTab(machine.current));
 
 machine.onChange((to) => {
+  world.wake();
   document.body.dataset.state = to;
   markTab(to);
   for (const b of ui.ruler.querySelectorAll<HTMLButtonElement>("button")) {
@@ -653,13 +670,16 @@ async function boot() {
   roster = buildRoster({ announce, onBack: back });
   $("bossName").textContent = me.name;
   $("bossRole").textContent = me.role;
+  $("bossSeek").textContent = me.seeking;
   ui.tabsOn.innerHTML = [...ui.ruler.querySelectorAll("button")].map((b) => `<span>${b.innerHTML}</span>`).join("");
   deck = buildDeck();
   buildAbout();
-  $("aboutHi").addEventListener("click", (e) => {
-    e.preventDefault();
-    open("contact");
-  });
+  for (const id of ["aboutHi", "sayHi"]) {
+    $(id).addEventListener("click", (e) => {
+      e.preventDefault();
+      open("contact");
+    });
+  }
   buildContact();
   startClock();
   ui.skip.hidden = skipIntro;

@@ -9,21 +9,36 @@ export class Picker {
   readonly ndc = new THREE.Vector2(9, 9);
   private readonly targets: { id: Hotspot; obj: THREE.Object3D }[] = [];
   hovered: Hotspot | null = null;
-  enabled = false;
+  private on = false;
+  /** Cast again on the next frame: the cursor moved, or picking was switched on or off. */
+  private stale = true;
+  private frames = 0;
   onHover?: (id: Hotspot | null) => void;
   onPick?: (id: Hotspot) => void;
 
   constructor(private readonly camera: THREE.Camera, canvas: HTMLCanvasElement) {
     canvas.addEventListener("pointermove", (e) => {
       this.ndc.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+      this.stale = true;
     });
-    canvas.addEventListener("pointerleave", () => this.ndc.set(9, 9));
+    canvas.addEventListener("pointerleave", () => {
+      this.ndc.set(9, 9);
+      this.stale = true;
+    });
     canvas.addEventListener("click", (e) => {
       if (!this.enabled) return;
       this.ndc.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
       const hit = this.cast();
       if (hit) this.onPick?.(hit);
     });
+  }
+
+  get enabled() {
+    return this.on;
+  }
+  set enabled(v: boolean) {
+    this.on = v;
+    this.stale = true;
   }
 
   add(id: Hotspot, obj: THREE.Object3D) {
@@ -40,7 +55,11 @@ export class Picker {
     return best?.id ?? null;
   }
 
+  /** Called every frame. Casts only after the cursor moved, plus every 15th frame for the camera's slow drift. */
   update() {
+    this.frames = (this.frames + 1) % 15;
+    if (!this.stale && this.frames !== 0) return;
+    this.stale = false;
     const next = this.enabled ? this.cast() : null;
     if (next !== this.hovered) {
       this.hovered = next;

@@ -122,8 +122,11 @@ export function buildRoster(opts: { announce: (msg: string) => void; onBack: () 
   };
 }
 
-/** Phone: PhoneDeck cards with swipe, arrow keys and segment dots. Each card scrolls down to its story. */
-export function buildDeck() {
+/**
+ * Phone: PhoneDeck cards with swipe, arrow keys and segment dots. Each card scrolls down to its story.
+ * `flat`: the list view, where the cards stand side by side as plain cards (app.css), so none is moved or hidden.
+ */
+export function buildDeck(opts: { flat?: boolean } = {}) {
   const wrap = $("deckCards");
   const dots = $("deckDots");
   const screen = $("deck");
@@ -152,6 +155,7 @@ export function buildDeck() {
 
   /** Put the cards in place. `drag` is how far the finger has pulled them, in card widths. */
   const place = (drag = 0) => {
+    if (opts.flat) return;
     const half = Math.floor(total / 2);
     cards.forEach((c, j) => {
       const o = ((j - i + total + half) % total) - half + drag; // a ring: the last card sits left of the first
@@ -162,7 +166,7 @@ export function buildDeck() {
   };
   const render = () => {
     place();
-    cards.forEach((c, j) => (c.inert = j !== i)); // hidden cards hold links: keep them out of the tab order too
+    if (!opts.flat) cards.forEach((c, j) => (c.inert = j !== i)); // hidden cards hold links: keep them out of the tab order too
     [...dots.children].forEach((d, j) => d.classList.toggle("is-on", j === i));
     $("deckN").textContent = String(i + 1);
   };
@@ -176,6 +180,7 @@ export function buildDeck() {
   let sx: number | null = null;
   let held = false;
   screen.addEventListener("pointerdown", (e) => {
+    if (opts.flat) return;
     sx = e.clientX;
     held = false;
   });
@@ -221,6 +226,7 @@ export function buildAbout() {
   $("aboutName").textContent = me.name;
   $("aboutRole").textContent = me.role;
   $("aboutBio").textContent = me.bio;
+  $("aboutSeek").textContent = me.seeking;
   $("aboutFacts").innerHTML = rowsHtml(me.facts);
   $<HTMLAnchorElement>("aboutResume").href = me.resume;
 }
@@ -229,9 +235,22 @@ export function buildContact() {
   const email = $<HTMLAnchorElement>("contactEmail");
   email.href = `mailto:${contact.email}`;
   email.firstChild!.textContent = contact.email;
+  $("contactSeek").textContent = me.seeking;
   $("contactLinks").innerHTML = contact.links
     .map((l) => `<li><a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`)
     .join("");
+}
+
+/** List view: name, role, what I'm looking for and every way to reach me, above the work. */
+export function buildFlatHead() {
+  $("flatName").textContent = me.name;
+  $("flatRole").textContent = me.role;
+  $("flatSeek").textContent = me.seeking;
+  const links = [{ label: contact.email, href: `mailto:${contact.email}` }, ...contact.links];
+  $("flatLinks").innerHTML = links
+    .map((l) => `<li><a href="${esc(l.href)}"${l.href.startsWith("mailto:") ? "" : ' target="_blank" rel="noopener"'}>${esc(l.label)}</a></li>`)
+    .join("");
+  $("flatHead").hidden = false;
 }
 
 /** Local clock for the phone status bar (UTC+8). */
