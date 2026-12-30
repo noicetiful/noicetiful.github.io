@@ -15,7 +15,9 @@ npm run tokens     # regenerate src/styles/tokens.css from design/tokens.json
 
 `npm run check` type-checks, builds and runs `scripts/smoke.mjs`, which checks the built page without a browser. Run it before you deploy.
 
-`npm run deploy` builds the site and puts it live from the `gh-pages` branch. Pushing to `main` alone does not change the live site. GitHub Pages publishes the `gh-pages` branch with its own GitHub Actions run, so it only goes live while Actions can run on the account. The address used by link previews is set in `scripts/deploy.sh`.
+**Vercel (main host).** `vercel.json` holds the settings: Vite, `npm ci`, `npm run build`, output in `dist/`, and long caching for the hashed files in `assets/`. Once the repo is imported in Vercel, every push to `main` goes live and every other branch gets its own preview address. The address in link previews comes from the project's production domain (`VERCEL_PROJECT_PRODUCTION_URL`, see `vite.config.ts`). The desk uses `#monitor`-style links and `?view=list`, so no rewrites are needed, and `404.html` is served for unknown paths.
+
+**GitHub Pages (old host).** `npm run deploy` builds the site and puts it live from the `gh-pages` branch. Pushing to `main` alone does not change the live site. GitHub Pages publishes the `gh-pages` branch with its own GitHub Actions run, so it only goes live while Actions can run on the account. The address used by link previews is set in `scripts/deploy.sh`.
 
 ## What phase 1 covers
 

@@ -1,6 +1,12 @@
 import { defineConfig, type Plugin } from "vite";
 import { webProjects, mobileProjects, me, contact } from "./src/content/projects";
 
+// Link previews (og:image, og:url in index.html) need the site's full address.
+// scripts/deploy.sh sets it for GitHub Pages; on Vercel it comes from the project's production domain.
+if (!process.env.VITE_SITE_URL && process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+  process.env.VITE_SITE_URL = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+}
+
 /** Writes the plain version for visitors (and crawlers) that run no scripts, from the same content as the site. */
 const plainVersion = (): Plugin => ({
   name: "plain-version",
